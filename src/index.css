@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "DM Sans", "Vazirmatn", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", "Vazirmatn", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --fig-canvas: #e5e5e5;
+  --fig-panel: #ffffff;
+  --fig-panel-elevated: #f5f5f5;
+  --fig-hover: #f0f0f0;
+  --fig-active: #e5f4ff;
+  --fig-border: #e6e6e6;
+  --fig-border-strong: #d4d4d4;
+  --fig-text: #1e1e1e;
+  --fig-text-secondary: #5c5c5c;
+  --fig-text-muted: #8c8c8c;
+  --fig-input: #f5f5f5;
+  --fig-accent: #0d99ff;
+  --fig-accent-hover: #007be5;
+  --fig-accent-soft: rgba(13, 153, 255, 0.14);
+  --fig-component: #9747ff;
+  --fig-component-soft: rgba(151, 71, 255, 0.14);
+  --fig-measure: #f24822;
+  --fig-ruler-bg: #ffffff;
+  --fig-ruler-text: #8c8c8c;
+  --fig-shadow: 0 2px 10px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  --fig-popover-shadow: 0 10px 30px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.dark {
+  --fig-canvas: #1e1e1e;
+  --fig-panel: #2c2c2c;
+  --fig-panel-elevated: #383838;
+  --fig-hover: #383838;
+  --fig-active: #394360;
+  --fig-border: #3d3d3d;
+  --fig-border-strong: #4d4d4d;
+  --fig-text: #ffffff;
+  --fig-text-secondary: #b3b3b3;
+  --fig-text-muted: #7f7f7f;
+  --fig-input: #383838;
+  --fig-accent: #0c8ce9;
+  --fig-accent-hover: #0d99ff;
+  --fig-accent-soft: rgba(12, 140, 233, 0.22);
+  --fig-component: #9747ff;
+  --fig-component-soft: rgba(151, 71, 255, 0.22);
+  --fig-measure: #ff5c35;
+  --fig-ruler-bg: #2c2c2c;
+  --fig-ruler-text: #7f7f7f;
+  --fig-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --fig-popover-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background-color: var(--fig-canvas);
+  color: var(--fig-text);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp studio scrollbars */
+.fig-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.fig-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.fig-scroll::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.28);
+  border-radius: 9999px;
+}
+.fig-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.48);
+}
+
+/* Checkerboard transparency background for swatches & previews */
+.fig-checker {
+  background-image:
+    linear-gradient(45deg, #c0c0c0 25%, transparent 25%),
+    linear-gradient(-45deg, #c0c0c0 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #c0c0c0 75%),
+    linear-gradient(-45deg, transparent 75%, #c0c0c0 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+  background-color: #ffffff;
+}
+
+.fig-panel-float {
+  background-color: var(--fig-panel);
+  box-shadow: var(--fig-shadow);
+}
+
+.fig-popover {
+  background-color: var(--fig-panel);
+  box-shadow: var(--fig-popover-shadow);
+}
+
+/* Remove number input spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+@keyframes figPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.fig-pop-in {
+  animation: figPopIn 140ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: top center;
+}
+

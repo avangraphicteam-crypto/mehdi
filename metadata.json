@@ -1,0 +1,6 @@
+{
+  "name": "Figma",
+  "description": "Collaborative vector design, UI prototyping, and dev handoff studio that works seamlessly both offline and online.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
